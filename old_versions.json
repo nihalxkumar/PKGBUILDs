@@ -19,9 +19,9 @@
       "revision": "4192c3af6abdee514ceb6f493e0c19504e1fc892"
     },
     "onionspray": {
-      "version": "v1.8.7",
-      "gitref": "refs/tags/v1.8.7",
-      "revision": "618cb6fd44747956d7bb3d6fbf81e03f220d16f6"
+      "version": "v1.8.8",
+      "gitref": "refs/tags/v1.8.8",
+      "revision": "26622437b0dae2cbd32852aaba88a2720f7e43e8"
     },
     "relax-player": {
       "version": "v1.1.0",
