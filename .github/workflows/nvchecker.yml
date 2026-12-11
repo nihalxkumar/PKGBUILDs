@@ -127,16 +127,22 @@ jobs:
           fi
 
       - name: Push update branch
+        id: push
         if: steps.detect.outputs.UPDATES_FOUND == 'true'
         run: |
+          # Every detected bump can fail to apply (e.g. an upstream source
+          # layout the update script cannot hash). If nothing was committed,
+          # do not push and, more importantly, do not open an empty PR.
           if git diff --quiet origin/main..HEAD; then
             echo "No changes to commit"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git push --force origin auto-update
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Create or update pull request
-        if: steps.detect.outputs.UPDATES_FOUND == 'true'
+        if: steps.push.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT || github.token }}
         run: |
