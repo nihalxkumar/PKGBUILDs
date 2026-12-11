@@ -43,9 +43,10 @@ def parse_pkgbuild(pkgbuild_path: str) -> dict:
     # Check for pkgver() function — auto-generated version
     has_pkgver_func = bool(re.search(r'^pkgver\(\)', content, re.MULTILINE))
 
-    # Check sha256sums
-    has_skip = bool(re.search(r"sha256sums=\(['\"]SKIP['\"]\)", content))
-    has_arch_skip = bool(re.search(r"sha256sums_\w+=\(['\"]SKIP['\"]\)", content))
+    # Check sha256sums. Arrays are frequently wrapped across lines, so allow
+    # whitespace (including newlines) between the parentheses and SKIP.
+    has_skip = bool(re.search(r"sha256sums=\(\s*['\"]SKIP['\"]\s*\)", content, re.DOTALL))
+    has_arch_skip = bool(re.search(r"sha256sums_\w+=\(\s*['\"]SKIP['\"]\s*\)", content, re.DOTALL))
 
     # Extract source arrays (handle multi-line). Arch-specific arrays such as
     # source_x86_64/source_aarch64 are kept in separate groups so each arch
