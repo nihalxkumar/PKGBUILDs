@@ -14,9 +14,9 @@
       "url": "https://github.com/ente-io/ente/releases/tag/ensu-v0.1.23"
     },
     "onionmine": {
-      "version": "1.1.0",
-      "gitref": "refs/tags/1.1.0",
-      "revision": "4192c3af6abdee514ceb6f493e0c19504e1fc892"
+      "version": "1.2.0",
+      "gitref": "refs/tags/1.2.0",
+      "revision": "d61334f2e85350abaebc94409f96f8c1691d7b0e"
     },
     "onionspray": {
       "version": "v1.8.8",
